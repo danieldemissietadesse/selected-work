@@ -1,0 +1,9 @@
+[data-selected-projects]{margin-top:44px;font-size:clamp(17px,1.65vw,22px);letter-spacing:-.025em}
+[data-selected-projects]>div,[data-selected-projects]>a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0}
+[data-selected-projects]>a{border-top:1px solid var(--line,#c8c6bf);text-decoration:none;color:var(--ink)}
+[data-selected-projects]>div>a:first-child,[data-selected-projects] h2{font-size:clamp(25px,3vw,33px);font-weight:400;letter-spacing:-.04em}
+[data-selected-projects] h2{margin:48px 0 0}
+[data-selected-projects]+[class*="indexList"]{margin-top:26px}
+[data-selected-projects] span,[data-selected-projects]>div>a+a{color:var(--muted);font-size:.9em}
+[data-selected-projects] a:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:560px){[data-selected-projects]>a{flex-direction:column;gap:3px}}
