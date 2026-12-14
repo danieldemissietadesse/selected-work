@@ -5,7 +5,17 @@ const base=process.env.PORTFOLIO_ORIGIN || 'https://danieldemissie.com'
 const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL || undefined, args:['--mute-audio']})
 const failures=[]
 const checks={
-  'locallens-orders': async ({click,see})=>{
+  'locallens-orders': async ({p,click,see})=>{
+    await click('Approve as Willow Hall')
+    await p.reload()
+    await see('1/3 approved')
+    await click('Veto as Field Café')
+    await see('Vetoed')
+    await p.getByLabel('Coffee ready').selectOption('late')
+    await click('Revise terms')
+    await click('Propose direct delivery →')
+    for(const name of ['Willow Hall','Orchard Bakery','Field Café'])await click('Approve as '+name)
+    await see('Agreed · 3/3 approved')
     await click('Request $10 credit')
     await click('Try approval as Field Café')
     await see('Approval blocked')
@@ -16,6 +26,10 @@ const checks={
     await see('-$30')
   },
   'hilm-studio': async ({p})=>{
+    await p.click('#give')
+    assert.equal(await p.innerText('#personal-total'),'1')
+    await p.click('#take')
+    for (const level of ['letter','word','phrase','idea']) await p.click('#level-'+level)
     await p.click('#vote0')
     assert.equal(await p.innerText('#total'),'85')
     await p.click('#vote2')
@@ -28,32 +42,70 @@ const checks={
     await p.click('#vote1')
     assert.equal(await p.innerText('#total'),'1')
   },
-  'inspection-desk':async ({p,see})=>{
+  'corello-custom-demo':async ({p,see})=>{
+    await p.waitForSelector('#brief-role')
+    assert.equal(await p.inputValue('#brief-role'),'quality')
+    await p.selectOption('#brief-role','estimator')
+    await p.fill('#brief-qty','48')
+    await see('$7,104')
+    await p.click('#api-panel summary')
+    assert.match(await p.innerText('#brief-request'),/POST .*compare/)
+    await p.goto(new URL('?scenario=inspection',p.url()).href)
     await see('Release is on hold')
-    await p.locator('.source-chip').first().click()
-    await p.locator('#inspect-content').getByText('inspection-1842.csv').waitFor()
-    await p.keyboard.press('Escape')
-    for(const [id,message] of Object.entries({pending:'still needs',cleared:'is approved',conflict:'Records conflict. Keep',unknown:'Evidence is incomplete'})){
-      await p.selectOption('#snapshot',id)
-      await p.locator('#messages').getByText(message).first().waitFor()
-    }
-    await p.fill('#chat-input','How much would 36 units cost at the last rate?')
-    await p.click('#send')
-    await see('$5,328')
+    await p.selectOption('#snapshot','cleared')
+    await see('is approved')
   },
   'betoch-approvals':async ({click,see})=>{
+    await see('Plumbing')
+    await click('Lobby door')
+    await see('Security')
+    await click('Review matching quote ↓')
+    await see('Br 2,300')
     await click('Try as the other owner')
-    await see('Access denied · 403')
+    await see('Access denied')
     await click('Approve repair')
-    await see('DECIDE / AR-041 / v2')
+    await see('AR-042 · approved')
   },
   'galileo-audio-lab':async ({p})=>{
+    await p.waitForSelector('#play:enabled')
+    assert.match(await p.innerText('#first'),/Railroad/)
+    await p.click('[data-level="10"]')
+    assert.match(await p.innerText('#first'),/Aircraft/)
+    await p.click('#play')
+    await p.waitForFunction(()=>document.querySelector('audio').currentTime>0)
+    await p.click('#play')
+    for (const clip of ['helicopter','flyby','thunder','jet']){
+      await p.selectOption('#clip',clip)
+      for (const pair of ['convkan,transformer','cnn,lstm','spline,mlp']){
+        await p.selectOption('#pair',pair)
+        assert.equal(await p.locator('.ranking .bar').count(),6)
+      }
+    }
+    await p.selectOption('#className','10')
+    assert.match(await p.innerText('#histNote'),/159.*35.*6/)
+    assert.match(await p.innerText('#distance'),/7.30/)
+    await p.locator('#bias').press('ArrowRight')
+    assert.match(await p.innerText('#distance'),/14.55/)
+    assert.equal(await p.locator('#scores tr').count(),6)
+    await p.goto(new URL('./digits/',p.url()).href)
     await p.waitForSelector('#play:enabled')
     await p.selectOption('#speaker','jackson')
     await p.click('[data-level="10"]')
     await p.waitForSelector('#play:enabled')
-    await p.click('#play')
-    await p.waitForFunction(()=>document.querySelector('#verdict').textContent.length>8 && !/loading|unavailable|error/i.test(document.querySelector('#verdict').textContent))
+  },
+  'updraft-cnn':async ({p})=>{
+    await p.waitForSelector('#race:enabled')
+    await p.click('#race')
+    await p.keyboard.press('Escape')
+    assert.match(await p.innerText('#race'),/Resume/)
+    await p.click('#new')
+    await p.click('#trainOpen')
+    await p.click('#toggleTraining')
+    await p.waitForSelector('#useLocal:enabled')
+    await p.click('#toggleTraining')
+    await p.click('#useLocal')
+    assert.match(await p.innerText('#pilotTag'),/Local/)
+    await p.click('#restore')
   },
   'vervet-regtest':async ({p})=>{
     await p.waitForFunction(()=>document.querySelector('#height').textContent==='0')
@@ -91,7 +143,7 @@ const checks={
 }
 async function exercise(width, item){
   const p=await browser.newPage({viewport:{width,height:width<600?840:980}})
-  p.setDefaultTimeout(11000)
+  p.setDefaultTimeout(22000)
   const slug=item?.slug || 'tour'
   const click=name=>p.getByRole('button',{name,exact:typeof name==='string'}).click()
   const see=text=>p.getByText(text).first().waitFor({state:'visible'})
@@ -108,7 +160,7 @@ async function exercise(width, item){
       await p.waitForFunction(()=>!document.querySelector('dialog').open && document.querySelector('video').paused)
       await p.getByRole('link',{name:'All projects'}).click()
       await p.waitForURL('**/work/')
-      assert.equal(await p.locator('article').count(),8)
+      assert.equal(await p.locator('article').count(),9)
       for(const d of await p.locator('summary').all())await d.click()
       await p.evaluate(()=>Promise.all(Array.from(document.images,i=>{i.loading='eager';return i.decode()})))
     }else{

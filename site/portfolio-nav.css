@@ -7,3 +7,5 @@
 [data-selected-projects] span,[data-selected-projects]>div>a+a{color:var(--muted);font-size:.9em}
 [data-selected-projects] a:hover{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:560px){[data-selected-projects]>a{flex-direction:column;gap:3px}}
+
+[data-case-link]{display:inline-block;margin-top:1.3rem;font-size:18px;text-underline-offset:.25em}

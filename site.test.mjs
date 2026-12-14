@@ -3,8 +3,8 @@ import {test} from 'node:test'
 import {readFileSync,existsSync} from 'node:fs'
 import {projects} from './projects.mjs'
 
-test('eight unique project identifiers with reviewable source links',()=>{
-  assert.equal(new Set(projects.map(p=>p.slug)).size,8)
+test('nine unique project identifiers with reviewable source links',()=>{
+  assert.equal(new Set(projects.map(p=>p.slug)).size,9)
   for(const p of projects){
     assert.match(p.slug,/^[a-z-]+$/)
     for(const k of ['title','source','test','story','scope','action','alt','technical','outcome'])assert.ok(p[k])
@@ -12,7 +12,7 @@ test('eight unique project identifiers with reviewable source links',()=>{
   }
 })
 
-for(const [file,total] of [['index.html',8],['operations/index.html',3]]){
+for(const [file,total] of [['index.html',9],['operations/index.html',3]]){
   test(file+' includes exactly one case per project in order',()=>{
     const html=readFileSync('site/'+file,'utf8')
     assert.deepEqual([...html.matchAll(/<article id="([^"]+)"/g)].map(match=>match[1]),projects.slice(0,total).map(p=>p.slug))

@@ -1,18 +1,23 @@
 # Daniel Demissie · Selected work
 
-[See all eight projects](https://danieldemissie.com/work/) · [Take the three-project tour](https://danieldemissie.com/work/operations/) · [Watch the captioned example](https://danieldemissie.com/work/locallens.mp4)
+[See all nine projects](https://danieldemissie.com/work/) · [Take the three-project tour](https://danieldemissie.com/work/operations/) · [Watch the captioned example](https://danieldemissie.com/work/locallens.mp4)
 
-The same case studies serve two audiences. A visitor can open a working example and see the result without creating an account. A developer can expand **How it works** to read what I built, see the limits of the example and inspect the exact implementation and tests.
+Start with the [Corello.ai Custom Demo](https://danieldemissie.com/showcase/corello-custom-demo/?view=handoff&role=quality&compareTo=pending). I built it independently to explore how a manufacturing team could use one set of job records across shifts. Switch to Estimator and try a quantity of 48.
+
+![Corello.ai custom demo with a sample job handoff](site/images/corello-custom-demo.jpg)
+
+Each case opens without signing in. Expand **How it works** for the implementation, tests and limits of each example.
 
 | Case | Engineering question |
 | --- | --- |
-| [LocalLens](https://github.com/danieldemissietadesse/locallens-orders) | Which business can approve a credit on a shared order? |
-| [Hilm](https://github.com/danieldemissietadesse/hilm-studio) | Can someone change a vote without being counted twice? |
-| [Inspection Desk](https://github.com/danieldemissietadesse/inspection-desk) | Can an answer cite a checklist and change when the rows change? |
-| [Betoch](https://github.com/danieldemissietadesse/betoch-approvals) | How does an API prevent an unauthorized or stale repair decision? |
-| [Galileo Audio Lab](https://github.com/danieldemissietadesse/galileo-audio-lab) | Do learned spline functions improve accuracy for unseen speakers? |
+| [Corello.ai Custom Demo](https://github.com/danieldemissietadesse/corello-custom-demo) | How should an inspection change affect the next shift and a repeat quote? |
+| [LocalLens](https://github.com/danieldemissietadesse/locallens-orders) | Can persistent business agents find a deal that benefits every owner? |
+| [Helm · Idea Bank](https://github.com/danieldemissietadesse/hilm-studio) | How much value belongs to a phrase shared by several ideas? |
+| [Betoch](https://github.com/danieldemissietadesse/betoch-approvals) | How can AI help route a maintenance issue while preserving owner authority? |
+| [Galileo Audio Lab](https://github.com/danieldemissietadesse/galileo-audio-lab) | Which sounds are overhead, and how well can a microphone array estimate direction? |
+| [Asymmetric](https://github.com/danieldemissietadesse/asymmetric-lab) | Which evidence should block a simulated trade? |
 | [Vervet](https://github.com/danieldemissietadesse/vervet-regtest) | What proves a recovering node has caught up? |
-| [Asymmetric](https://github.com/danieldemissietadesse/asymmetric-lab) | How can related reports disagree even after an update? |
+| [Updraft](https://github.com/danieldemissietadesse/updraft-cnn) | Can a convolutional Double DQN learn to fly a course it has never seen? |
 | [Campus Exchange](https://github.com/danieldemissietadesse/campus-exchange) | Can both participants complete a marketplace conversation? |
 
 ## Run locally
@@ -28,7 +33,7 @@ ln -s ../site preview/work
 python3 -m http.server 8080 --bind 127.0.0.1 --directory preview
 ```
 
-Visit [the full index](http://127.0.0.1:8080/work/) or [the short tour](http://127.0.0.1:8080/work/operations/). The demos live in the eight linked repositories. Local demo links require their built files in `preview/showcase/<repository>/`. The homepage and résumé belong to the parent website.
+Visit [the full index](http://127.0.0.1:8080/work/) or [the short tour](http://127.0.0.1:8080/work/operations/). The demos live in the nine linked repositories. Local demo links require their built files in `preview/showcase/<repository>/`. The homepage and résumé belong to the parent website.
 
 ## Verification
 

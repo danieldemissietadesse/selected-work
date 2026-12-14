@@ -1,55 +1,65 @@
 export const projects = [
  {
-   slug:'locallens-orders', name:'LocalLens', type:'Business software', label:'Tested prototype',
-   title:'Two boxes are missing. Who can approve the credit?',
-   story:'I built a way for three businesses to settle one order. The venue received 18 of 20 pastry boxes. The café supplied coffee, so only the bakery can approve the $10 credit.',
-   action:'Review the delivery', hint:'Request $10, try approving as the café, then switch to the bakery.',
-   outcome:'The invoice falls from $250 to $240. The venue saves $110 against its alternative, while the café loses $30 on its part of the order.',
-   technical:'I separated the count on the receiving log from the rules that change the amount due. The order engine checks the participant, the affected item and the current revision before it applies a credit. Every participant can see what changed.',
-   scope:'A public extract of the LocalLens order engine. The businesses and amounts are fictional. The extracted values are saved examples and can be corrected. The demo simulates identities and confirmations in one browser.',
-   source:'shared/commands.ts',test:'tests/order.test.ts',stack:'TypeScript · Order processing',alt:'The LocalLens delivery desk with a count of 18 out of 20 boxes and a proposed ten dollar adjustment.'
+   slug:'corello-custom-demo',name:'Corello.ai Custom Demo',type:'Manufacturing',label:'Independent prototype · Fictional shop',
+   title:'What does the next shift need to know?',
+   story:'I built this demo while exploring a role at Corello.ai. A drawing has changed and the new inspection photo is missing. I wanted to see how the same shop records could guide an operator, a quality lead and an estimator.',
+   action:'Try the shift handoff',query:'?view=handoff&role=quality&compareTo=pending',hint:'Compare the missing photo with a photo awaiting sign-off. Switch to Estimator and change the quantity to 48.',
+   outcome:'A photo alone leaves the job on hold. A signed inspection clears it. The estimator can trace a $7,104 estimate to the prior price of $148 per part.',
+   technical:'I built an interface and a versioned HTTP API that read the same job records. The service checks the drawing revision and inspection evidence, then returns a role-specific handoff with sources. The comparison endpoint explains how the decision changes when a record changes.',
+   scope:'I made this independent experiment to study Corello’s public product direction. The live example runs locally in the browser. The repository includes a runnable API. All job data is fictional and there is no connection to Corello systems.',
+   more:['Download offline edition','/showcase/corello-custom-demo/inspection-offline.zip'],
+   source:'server/http.js',test:'tests/api.test.js',stack:'JavaScript · HTTP API · Document retrieval',alt:'Corello.ai Custom Demo with a quality handoff and the source records for a sample manufacturing order.'
  },
  {
-   slug:'hilm-studio', name:'Hilm',type:'Product',label:'2021 app · Rebuilt demo',
-   title:'What happens when someone changes their vote?',
-   story:'I worked on a mobile discussion app where people shared ideas in groups called spheres. I recovered the original screens and rebuilt the voting flow so you can try both sides of the conversation.',
-   action:'Join a room',hint:'Post an idea as Mina. Switch to Owen to vote, then change his vote.',
-   outcome:'The chart changes immediately. A changed vote replaces the old choice and the total stays the same.',
-   technical:'The recovered React Native screens show the original ballot, idea composer and live sphere. The browser version keeps one vote per participant per idea and separates the rooms. It also lets you see why authors cannot vote on their own posts.',
-   scope:'The archive contains May 2021 development screens. The later public listing documents a different point in the product’s history. Participants and votes in this reconstruction exist only in the current tab.',
+   slug:'locallens-orders',name:'LocalLens',type:'Business networks',label:'Persistent agents · Simulated agreements',
+   title:'Can three local businesses all come out ahead?',
+   story:'LocalLens is a persistent network of business agents. A shared view shows where different businesses can help each other. Here, a venue needs brunch, a bakery has a delivery route and a café has spare capacity.',
+   action:'Explore the network',hint:'Approve as the venue. Reload to see the decision persist. Veto as the café, move coffee readiness to 08:15 and revise the terms.',
+   outcome:'The agents propose a shared trip worth $75 across the three businesses. When coffee misses pickup, separate deliveries leave $50 in projected gains. Each owner gets another say.',
+   technical:'I built a planner that checks supply, schedules and each participant’s alternative. The agents split the projected surplus and reject proposals that leave anyone worse off. The shared event history preserves decisions and invalidates approvals when terms change.',
+   scope:'The demo uses deterministic agents and fictional businesses. History persists in this browser. The gains are simulations. In the delivery review below, a shortage tests what happens after agreement.',
+   source:'src/network.ts',test:'tests/network.test.ts',stack:'TypeScript · Agent coordination · Order processing',alt:'LocalLens network comparing the venue, bakery and café with separate gains and consent controls.'
+ },
+ {
+   slug:'hilm-studio',name:'Helm · Idea Bank',type:'Product',label:'Idea bank · Recovered Hilm screens',
+   title:'Do ideas have value?',
+   story:'If an idea has value, how much belongs to the words that compose it? Helm breaks ideas into letters, words and phrases. Give a token one of your ten credits, then follow it into other ideas.',
+   action:'Open the idea bank',hint:'Give a credit to “public libraries”. Trace it across rooms. Try assigning a credit to a whole idea instead, then cast a free vote.',
+   outcome:'A shared phrase carries its value wherever it appears. A vote belongs to one proposal. You can compare what people support with what they choose to spend scarce credits on.',
+   technical:'I built an index of text tokens and their occurrences, a budget for each participant and an independent voting system. The archive preserves screens from Hilm, the original mobile project.',
+   scope:'This new browser study explores the underlying idea. The example uses fictional credits, people and votes. It resets on reload. The historical React Native screens are available separately.',
    more:['View the archived screens','https://github.com/danieldemissietadesse/hilm-studio/tree/main/archive'],
-   source:'site/room.mjs',test:'test.mjs',stack:'React Native archive · JavaScript',alt:'Hilm voting screen showing a public library proposal and a circular chart for the group.'
+   source:'site/bank.mjs',test:'test.mjs',stack:'Tokenization · JavaScript · React Native archive',alt:'Helm idea bank with a phrase shared by multiple ideas and a ten-credit budget.'
  },
  {
-   slug:'inspection-desk',name:'Inspection Desk',type:'Manufacturing',label:'Independent experiment',
-   title:'Can this order leave the shop?',
-   story:'A repeat order for 36 parts has a new inspection requirement. I built a workspace that links each answer to the exact row, drawing or shift note behind it.',
-   action:'Check job 1842',query:'?scenario=inspection',hint:'Change Missing photo to Photo attached, then Quality signed. Try Records conflict next.',
-   outcome:'A photo alone leaves the job on hold. The signed example clears inspection. Contradictory records send it back for review.',
-   technical:'I linked the drawing, traveler, quote, shift note and inspection checklist. The reader validates each sample CSV against this job and revision. A separate worksheet shows that 36 units at the previous $148 rate would total $5,328.',
-   scope:'A fictional shop and prepared documents. The graph links are curated. Search and decision rules run locally. This example cannot approve a shipment or write to a factory system.',
-   more:['Download offline edition','/showcase/inspection-desk/inspection-offline.zip'],
-   source:'dist/release.js',test:'tests/release.test.js',stack:'JavaScript · Document retrieval · CSV',alt:'Inspection Desk with a sample impeller drawing, job assistant and source inspector.'
+   slug:'betoch-approvals',name:'Betoch',type:'Property management',label:'AI-native property management',
+   title:'From a tenant’s message to a repair.',
+   story:'I built Betoch as an AI-native property management system. A tenant describes a problem in their own words. Betoch suggests the category, urgency and matching repair, then routes the quote to the owner who can authorize it.',
+   action:'Try the maintenance inbox',hint:'Choose Lobby door and review the quote. Try approving it as the wrong owner, then switch back.',
+   outcome:'The owner of another property cannot approve the work. When details don’t match the property, Betoch sends the case to a manager for review.',
+   technical:'A small text classifier runs on the device. Separate rules check priority, ticket scope, ownership and revisions. I recovered the original backend and published a separate, tested approval service with an HTTP adapter.',
+   scope:'The model learned from 20 fictional examples. It suggests a route and cannot approve a repair. The public demo uses simulated accounts. Resident records and operational systems remain private.',
+   source:'src/triage.ts',test:'tests/triage.test.ts',stack:'TypeScript · Naive Bayes · HTTP API',alt:'Betoch classifies a tenant’s repair request and shows the reasoning and matching quote.'
  },
  {
-   slug:'betoch-approvals',name:'Betoch',type:'Property management',label:'Recovered backend · Public example',
-   title:'Can the wrong owner approve a repair?',
-   story:'A manager needs a decision on a leaking pump. I built an approval process that checks which property a repair belongs to and who has authority to act.',
-   action:'Review a repair',hint:'Try as the other owner, then approve the repair as the owner of Olive Court.',
-   outcome:'The first request is denied. The authorized decision records the owner, time and revision. A second request cannot silently overwrite it.',
-   technical:'I recovered the original property management backend and extracted the approval rules. The public API checks the caller and ticket and rejects conflicting decisions. The tests include simultaneous requests and a forged identity.',
-   scope:'The hosted example runs the service in the browser with two sample properties. The source includes a local HTTP server. The original tenant data and production integrations stay private.',
-   source:'src/approvals.ts',test:'tests/http.test.ts',stack:'TypeScript · HTTP API',alt:'The Betoch owner portal showing an open maintenance quote and decision history.'
+   slug:'galileo-audio-lab',name:'Galileo · Audio Lab',type:'Machine learning',label:'Research archive · Reproducible experiments',
+   title:'What flew overhead?',
+   story:'At the Galileo Project I processed microphone recordings, compared models for recognizing sounds and explored how microphones estimate direction. Hear a flyover, add noise and see how the models change their minds.',
+   action:'Listen and compare',hint:'Try the airliner at 10 dB. Compare the convolutional KAN with the transformer. Then change one microphone’s clock.',
+   outcome:'On Google AudioSet, the transformer ranked aircraft sounds best. In a separate four-microphone simulation, a spline KAN reduced average direction error from 2.24° to 1.92° compared with an MLP.',
+   technical:'I recovered four historical confusion matrices and the model input layouts. The new pipeline uses TensorFlow to read AudioSet and encode WAVs. Six PyTorch models train across three seeds. The repository includes checkpoints, per-class metrics and a separate time-delay experiment.',
+   scope:'The 2025 matrices preserve aggregate counts. The new AudioSet benchmark, public listening samples and simulated locations are separate from the observatory data. These tests do not establish flight speed.',
+   source:'research/train.py',test:'tests/test_research.py',stack:'PyTorch · TensorFlow · AudioSet · Signal processing',alt:'Measured audio model scores next to a waveform and spectrogram of an airliner flying overhead.'
  },
  {
-   slug:'galileo-audio-lab',name:'Galileo · Audio lab',type:'Machine learning',label:'Public-data study',
-   title:'Can a model recognize a digit from a new speaker?',
-   story:'My work on the Galileo Project led me to study how models learn from sound. For this independent experiment I compared two ways to recognize spoken digits, keeping each test speaker out of training.',
-   action:'Listen and compare',hint:'Choose a speaker, play a digit and add noise. Compare the two predictions.',
-   outcome:'Across 3,000 recordings, the Kolmogorov–Arnold network scored 75.84% on clean audio. The conventional network scored 76.19%. The new approach showed no advantage here.',
-   technical:'Both models use the same acoustic features. I compared learned spline functions against a conventional neural network over six held-out speakers and three training seeds. The repository includes the training script, predictions and reproducible data download.',
-   scope:'This study uses the Free Spoken Digit Dataset. It contains no observatory recordings or institutional results. A single recording illustrates model behavior. The reported scores aggregate all 36 fits.',
-   source:'benchmark.py',test:'tests/test_lab.py',stack:'Python · NumPy · Browser inference',alt:'Spoken digit comparison with an audio waveform, frequency spectrum and two model predictions.'
+   slug:'asymmetric-lab',name:'Asymmetric',type:'Trading systems',label:'Trading system · Paper simulation',
+   title:'When should a trading system pass?',
+   story:'I built Asymmetric to connect market evidence, forecasts and trading decisions. A forecast says an index may touch a threshold. The contract pays only if the index closes at or above it. That one word changes the trade.',
+   action:'Replay the trade',hint:'Inspect the 13-point forecast conflict, move through the late report and correction, then lower the risk cap.',
+   outcome:'A stale report cannot clear the conflict. Once corrected, a simulated position of 25 contracts puts $6.75 at risk including fees. A lower limit can block the trade again.',
+   technical:'I connected the original evidence graph and event log to a synthetic market. The system checks the definition of each event, the order of observations, the quoted price and the position limit before showing a paper trade.',
+   scope:'All prices, forecasts and events are fictional. This exercise sends no orders, uses no real funds and reports no historical returns.',
+   source:'build.py',test:'tests/test_replay.py',stack:'Python · Event contracts · Risk controls',alt:'Asymmetric signal graph showing why a simulated trading position is blocked.'
  },
  {
    slug:'vervet-regtest',name:'Vervet Computation',type:'Infrastructure',label:'Field case · Lab reconstruction',
@@ -62,14 +72,14 @@ export const projects = [
    source:'fleet.py',test:'test_fleet.py',stack:'Python · Bitcoin Core · Regtest',alt:'A network diagram with one site offline and two nodes at block 16.'
  },
  {
-   slug:'asymmetric-lab',name:'Asymmetric',type:'Data systems',label:'Synthetic case study',
-   title:'Which of two conflicting reports should you trust?',
-   story:'I built a graph to connect related signals and trace where they came from. In this example, a port delay of at least 48 hours appears more likely than a delay of at least 24 hours.',
-   action:'Trace the reports',hint:'Follow the delay signals. Step through the late report and the correction.',
-   outcome:'The two estimates disagree by 13 percentage points. An older observation arrives late, but the warning stays visible until the correct record is updated.',
-   technical:'I extracted the original graph and event log, then created a small logistics scenario. The example separates related signals from explicit constraints. A path suggests a connection. The timing rule is what proves the two figures cannot both be right.',
-   scope:'The port, observations and probability estimates are fictional. The exercise uses no accounts, live markets or trading connections.',
-   source:'build.py',test:'tests/test_replay.py',stack:'Python · Graph traversal · Event log',alt:'A graph of fictional shipping indicators with a timeline of changes.'
+   slug:'updraft-cnn',name:'Updraft · CNN',type:'Reinforcement learning',label:'Neural pilot · Playable experiment',
+   title:'Can you outfly a neural network?',
+   story:'I wrote a convolutional neural network to play Flappy Bird. Updraft brings my original learning code into a new flight game. Race a glider through twelve rings, watch the pilot’s decisions or train your own.',
+   action:'Race the CNN',hint:'Watch the CNN, then start a race and tap to climb. Open the training panel to watch a fresh pilot learn.',
+   outcome:'Across 64 held-out courses, the trained pilot averaged 11.97 of 12 rings. The same network before training averaged 1.59.',
+   technical:'I implemented the convolution, backpropagation, optimizer and Double DQN learning loop in TypeScript. The model reads a small occupancy grid plus four flight measurements. Replay and a target network help it learn from past attempts.',
+   scope:'The historical project supplied the learning code. The scenery, controls and benchmark courses belong to this new game. The scores apply to these simulated courses.',
+   source:'src/dqn.ts',test:'tests/pilot.test.mjs',stack:'TypeScript · Deep reinforcement learning · Canvas',alt:'Two gliders racing through illuminated rings over mountains with a live view of the neural pilot.'
  },
  {
    slug:'campus-exchange',name:'Campus Exchange',type:'Marketplace',label:'Interactive demo',
